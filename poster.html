@@ -5,7 +5,7 @@
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font-family:"Helvetica Neue",Arial,"Hiragino Sans",sans-serif;color:#22302a}
 .page{width:210mm;height:297mm;background:#fff8ec;position:relative;overflow:hidden;text-align:center}
-.top{position:relative;height:171mm;padding-top:17mm;color:#fff8ec;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.1) 0 .6mm,transparent .8mm) 0 0/23mm 23mm,radial-gradient(circle at 70% 60%,rgba(255,255,255,.08) 0 .8mm,transparent 1mm) 0 0/31mm 31mm,linear-gradient(#17402e,#0d241b)}
+.top{position:relative;height:193mm;padding-top:23mm;color:#fff8ec;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.1) 0 .6mm,transparent .8mm) 0 0/23mm 23mm,radial-gradient(circle at 70% 60%,rgba(255,255,255,.08) 0 .8mm,transparent 1mm) 0 0/31mm 31mm,linear-gradient(#17402e,#0d241b)}
 .top::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-23mm;height:30mm;background:#fff8ec;border-radius:50%}
 .lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;padding:0 6mm;border-top:1.2mm solid #0a1c14}
 .lights i{width:6mm;height:8.5mm;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:2mm}
@@ -19,18 +19,31 @@ body{margin:0;font-family:"Helvetica Neue",Arial,"Hiragino Sans",sans-serif;colo
 .face img{display:block;height:49mm}
 .hat{position:absolute;width:44%;top:-19%;left:1%;transform:rotate(-18deg)}
 h1{margin:5mm 0 0;font-family:"Lilita One",sans-serif;font-weight:400;line-height:.92;text-transform:uppercase;transform:rotate(-3deg)}
-.names{display:block;font-size:40pt;color:#f2c14e;letter-spacing:.07em;margin-bottom:3mm;text-shadow:0 1mm 0 rgba(0,0,0,.4)}
-.xmas{display:block;font-size:84pt;color:#ef3b33;-webkit-text-stroke:4.5mm #fff;paint-order:stroke fill;filter:drop-shadow(0 1.8mm 0 rgba(0,0,0,.4))}
+.names{display:block;font-size:34pt;color:#f2c14e;letter-spacing:.07em;margin-bottom:3mm;text-shadow:0 1mm 0 rgba(0,0,0,.4)}
+.xmas{display:block;font-size:76pt;color:#ef3b33;-webkit-text-stroke:4.5mm #fff;paint-order:stroke fill;filter:drop-shadow(0 1.8mm 0 rgba(0,0,0,.4))}
 .sub{position:relative;z-index:2;margin:5mm 0 0;font-family:"Hiragino Mincho ProN",serif;font-weight:700;font-size:21pt}
 .low{position:relative;z-index:2;padding:0 16mm}
 .when{display:inline-block;margin-top:1mm;background:#ef3b33;color:#fff;font-weight:800;font-size:27pt;padding:3mm 10mm;border-radius:6mm;border:1.2mm solid #0a1c14;box-shadow:0 2mm 0 #0a1c14;transform:rotate(1.2deg);white-space:nowrap}
-.mid{display:flex;align-items:center;justify-content:center;gap:9mm;margin-top:9mm;text-align:left}
+.mid{display:flex;align-items:center;justify-content:center;gap:8mm;margin-top:6mm;padding-right:6mm;text-align:left}
 .qr{background:#fff;border:1.2mm solid #0a1c14;box-shadow:0 2mm 0 #0a1c14;border-radius:5mm;padding:3mm;flex:none}
-.qr img{display:block;width:56mm;height:56mm;image-rendering:pixelated}
+.qr img{display:block;width:47mm;height:47mm;image-rendering:pixelated}
 .txt p{margin:0 0 3.5mm;font-size:15pt;line-height:1.45;font-weight:600}
 .txt p.en{font-size:14pt}
 .txt .scan{font-weight:800;color:#a92820;font-size:15pt;margin:5mm 0 0}
-.note{position:absolute;left:0;right:0;bottom:9mm;font-size:13pt;font-weight:700;color:#17402e}
+.note{position:absolute;left:0;right:0;bottom:7mm;font-size:13pt;font-weight:700;color:#17402e}
+
+.duo{position:relative;width:78mm;margin:0 auto 9mm}
+.duo::before{content:"";position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(242,193,78,.4),transparent 65%)}
+.duo .pic{position:relative;display:block;width:100%;height:auto}
+.duo .hat{position:absolute;width:24%;z-index:4}
+.duo .hat svg{display:block;width:100%}
+.garland{position:absolute;left:-3%;right:-3%;bottom:-8%;display:flex;justify-content:center;align-items:flex-end;z-index:5}
+.garland svg{flex:none;width:25%;aspect-ratio:120/70;margin:0 -3.5%}
+.garland svg:nth-child(even){transform:rotate(-8deg) translateY(8%)}
+.garland svg:nth-child(odd){transform:rotate(7deg) scaleX(-1)}
+.garland svg:first-child,.garland svg:last-child{width:17%;aspect-ratio:1;transform:rotate(-6deg);margin:0 -2%;z-index:1}
+.garland svg:last-child{transform:rotate(8deg)}
+.st{position:absolute;z-index:3}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-tree" viewBox="0 0 64 64"><rect x="27" y="50" width="10" height="11" rx="2" fill="#8a5a2b"/><path d="M32 8 46 26h-7l11 14h-8l11 13H11l11-13h-8l11-14h-7z" fill="#2e9e5b" stroke="#2e9e5b" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="34" r="3" fill="#ffd24d"/><circle cx="38" cy="45" r="3" fill="#ff5a4d"/><circle cx="23" cy="47" r="2.5" fill="#6cc8ff"/><circle cx="36" cy="25" r="2.5" fill="#ff5a4d"/><path d="M32 1l2.2 4.6 5 .6-3.7 3.4 1 5L32 12.1l-4.5 2.5 1-5-3.700-3.400 5-.6z" fill="#ffd24d"/></symbol>
 <symbol id="i-bell" viewBox="0 0 64 64"><path d="M32 10c-11 0-16 9-16 20v9l-6 8h44l-6-8v-9c0-11-5-20-16-20z" fill="#f2c14e"/><rect x="8" y="45" width="48" height="6" rx="3" fill="#d9a02e"/><circle cx="32" cy="56" r="5" fill="#d9a02e"/><path d="M22 28c0-6 3-10 7-11" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 12c-5-9-16-9-15-3 1 5 9 5 15 3zm0 0c5-9 16-9 15-3-1 5-9 5-15 3z" fill="#d5382f"/><circle cx="32" cy="11" r="3.5" fill="#a92820"/></symbol>
@@ -41,18 +54,20 @@ h1{margin:5mm 0 0;font-family:"Lilita One",sans-serif;font-weight:400;line-heigh
 <symbol id="i-ginger" viewBox="0 0 64 64"><g fill="#c98346"><circle cx="32" cy="16" r="11.5"/><path d="M12 28h40a5 5 0 010 10H41v6l8 11a5 5 0 01-8 6l-9-12-9 12a5 5 0 01-8-6l8-11v-6H12a5 5 0 010-10z"/></g><circle cx="28" cy="14" r="1.8" fill="#fff"/><circle cx="36" cy="14" r="1.8" fill="#fff"/><path d="M27 19q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="32" r="2.3" fill="#e3342b"/><circle cx="32" cy="40" r="2.3" fill="#2e9e5b"/><path d="M12 31l2 4 2-4M48 31l2 4 2-4M20 55l3 2 1-4M44 53l1 4 3-2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-cane" viewBox="0 0 64 64"><path d="M24 57V23a11 11 0 0122 0v5" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M24 57V23a11 11 0 0122 0v5" stroke="#e3342b" stroke-width="11" fill="none" stroke-dasharray="7 9"/></symbol>
 <symbol id="i-ball" viewBox="0 0 64 64"><rect x="27" y="9" width="10" height="9" rx="2" fill="#f2c14e"/><circle cx="32" cy="7" r="4" fill="none" stroke="#f2c14e" stroke-width="2.5"/><circle cx="32" cy="38" r="21" fill="#3fa9f5"/><path d="M12 33l7 6 6.5-6 6.5 6 6.5-6 6.5 6 7-6" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 28c2-5 6-8 10-9" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-holly" viewBox="0 0 120 70"><g transform="translate(2,4) rotate(-14 32 32)"><path d="M4 32C10 26 12 20 10 14C16 18 22 18 26 12C30 18 36 20 42 16C42 22 48 26 60 32C48 38 42 42 42 48C36 44 30 46 26 52C22 46 16 46 10 50C12 44 10 38 4 32Z" fill="#2e9e5b"/><path d="M10 32H54" stroke="#1f7a43" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(56,4) rotate(194 32 32)"><path d="M4 32C10 26 12 20 10 14C16 18 22 18 26 12C30 18 36 20 42 16C42 22 48 26 60 32C48 38 42 42 42 48C36 44 30 46 26 52C22 46 16 46 10 50C12 44 10 38 4 32Z" fill="#278a4e"/><path d="M10 32H54" stroke="#1b6b3a" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="60" cy="38" r="9" fill="#e3342b"/><circle cx="49" cy="50" r="8" fill="#d5382f"/><circle cx="71" cy="51" r="8" fill="#ef4a40"/><circle cx="57" cy="35" r="2.5" fill="#fff" opacity=".7"/><circle cx="46.5" cy="47" r="2" fill="#fff" opacity=".7"/><circle cx="68.5" cy="48" r="2" fill="#fff" opacity=".7"/></symbol>
 </defs></svg>
 <div class="page">
 <div class="top">
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="heads">
-<svg class="ic stk" style="left:6mm;top:-4mm;width:17mm;height:17mm"><use href="#i-star"/></svg>
-<svg class="ic stk" style="left:-4mm;bottom:-2mm;width:27mm;height:27mm"><use href="#i-tree"/></svg>
-<div class="face stk"><img src="sayaka.webp" alt=""><svg class="hat" viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div><div class="face stk"><img src="jules.webp" alt=""><svg class="hat" viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div>
-<svg class="ic stk" style="right:4mm;top:-3mm"><use href="#i-bell"/></svg>
-<svg class="ic stk" style="right:-3mm;bottom:-2mm;width:23mm;height:23mm"><use href="#i-gift"/></svg>
-</div>
-<h1><span class="names">Sayaka &amp; Jules</span><span class="xmas">Christmas<br>Dinner</span></h1>
+<div class="duo" aria-hidden="true">
+      <svg class="st stk swing" style="left:-2%;top:6%;width:15%;height:auto;aspect-ratio:1"><use href="#i-star"/></svg>
+      <svg class="st stk swing" style="right:-3%;top:16%;width:16%;height:auto;aspect-ratio:1;animation-delay:-1s"><use href="#i-bell"/></svg>
+      <img class="pic stk" src="duo.webp" alt="" width="938" height="900">
+      <div class="hat" style="left:53%;top:-11.5%;transform:rotate(12deg)"><svg class="stk bob" viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div>
+      <div class="hat" style="left:30.5%;top:7.5%;transform:rotate(-16deg)"><svg class="stk bob" style="animation-delay:-1.5s" viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div>
+      <div class="garland"><svg class="stk"><use href="#i-tree"/></svg><svg class="stk"><use href="#i-holly"/></svg><svg class="stk"><use href="#i-holly"/></svg><svg class="stk"><use href="#i-holly"/></svg><svg class="stk"><use href="#i-holly"/></svg><svg class="stk"><use href="#i-holly"/></svg><svg class="stk"><use href="#i-gift"/></svg></div>
+    </div>
+    <h1><span class="names">Sayaka &amp; Jules</span><span class="xmas">Christmas<br>Dinner</span></h1>
 <p class="sub">クリスマスディナー</p>
 </div>
 <div class="low">
@@ -60,6 +75,6 @@ h1{margin:5mm 0 0;font-family:"Lilita One",sans-serif;font-weight:400;line-heigh
 <div class="mid"><div class="qr"><img src="qr.png" alt="QR"></div>
 <div class="txt"><p>このマンションの皆さまをご招待！<br>一人一品持ち寄って、<br>一緒に食べましょう。</p><p class="en">Everyone in our building is invited!<br>Bring one dish and let’s eat together.</p><p class="scan">📱 詳しくはこちら · Scan for details</p></div></div>
 </div>
-<svg class="ic" style="left:8mm;bottom:5mm;width:19mm;height:19mm"><use href="#i-ginger"/></svg><svg class="ic" style="right:8mm;bottom:5mm;width:21mm;height:21mm"><use href="#i-deer"/></svg>
+<svg class="ic" style="left:7mm;bottom:4mm;width:15mm;height:15mm"><use href="#i-ginger"/></svg><svg class="ic" style="right:7mm;bottom:4mm;width:16mm;height:16mm"><use href="#i-deer"/></svg>
 <div class="note">参加無料 · Free · 703 Sayaka &amp; Jules</div>
 </div></body></html>
