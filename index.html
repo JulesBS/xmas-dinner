@@ -371,6 +371,17 @@ setLang(detect());
 
 if (CONFIG.lineUrl){ $("#line").href = CONFIG.lineUrl; $("#line").hidden = false; }
 
+// visit stats: one row per page view in the "Visits" tab (no personal data)
+(() => {
+  const q = new URLSearchParams(location.search);
+  const src = q.get("src") === "qr" ? "qr" : "direct";
+  if (q.has("src")) history.replaceState(null, "", location.pathname + location.hash);
+  if (!CONFIG.endpoint || !/github\.io$/.test(location.hostname)) return;
+  let repeat = "no";
+  try { if (localStorage.getItem("seen")) repeat = "yes"; localStorage.setItem("seen", "1"); } catch(e){}
+  fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", keepalive:true, body:new URLSearchParams({type:"visit", src, lang, repeat})}).catch(() => {});
+})();
+
 // people stepper
 const count = $("#count"), out = $("#countOut");
 const bump = d => { const v = Math.min(8, Math.max(1, +count.value + d)); count.value = v; out.textContent = v; };

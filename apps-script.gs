@@ -1,20 +1,27 @@
-// Receives RSVPs from the invitation page and appends them to a Google Sheet.
-//
-// Setup (5 minutes):
-// 1. Create a new Google Sheet.
-// 2. Extensions > Apps Script. Replace the code with this file. Save.
-// 3. Deploy > New deployment > type "Web app".
-//      Execute as: Me        Who has access: Anyone
-// 4. Copy the web-app URL (ends in /exec) into CONFIG.endpoint in index.html.
+// Receives RSVPs and visit stats from the invitation page and writes them to this Google Sheet.
+// After editing: Deploy > Manage deployments > edit > Version: New version > Deploy (keeps the same URL).
 
 const HEADERS = ["Time", "Room", "Name", "People", "Coming", "Dish", "Can't eat", "Message", "Language"];
 
 function doPost(e) {
   const p = e.parameter;
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   // Leading apostrophe stops anything typed in the form from running as a formula.
   const safe = v => "'" + String(v || "").slice(0, 500);
+
+  if (p.type === "visit") {
+    let v = ss.getSheetByName("Visits");
+    if (!v) {
+      v = ss.insertSheet("Visits");
+      v.appendRow(["Time", "Source", "Language", "Repeat visit", "", "QR scans", "QR scans (new phones)", "Other visits"]);
+      v.getRange("F2:H2").setFormulas([['=COUNTIF(B:B,"qr")', '=COUNTIFS(B:B,"qr",D:D,"no")', '=COUNTIF(B:B,"direct")']]);
+    }
+    v.appendRow([new Date(), p.src === "qr" ? "qr" : "direct", safe(p.lang).slice(0, 4), p.repeat === "yes" ? "yes" : "no"]);
+    return ContentService.createTextOutput("ok");
+  }
+
+  const sheet = ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
   sheet.appendRow([
     new Date(), safe(p.room), safe(p.name), Number(p.count) || 1, safe(p.coming),
     safe(p.dish), safe(p.diet), safe(p.message), safe(p.lang)
