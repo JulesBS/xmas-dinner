@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f2a1f">
 <title>Christmas Dinner 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{--night:#0f2a1f;--pine:#17402e;--cream:#fff8ec;--ink:#22302a;--red:#d5382f;--red-d:#a92820;--gold:#f2c14e;--muted:#6b7a72}
 *{box-sizing:border-box}
@@ -96,6 +97,32 @@ textarea{min-height:76px;resize:vertical}
 footer{text-align:center;margin-top:34px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.snow{display:none}}
+
+/* ---- v2 look ---- */
+body{background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.09) 0 2px,transparent 3px) 0 0/97px 97px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 3px,transparent 4px) 0 0/141px 141px,linear-gradient(#143a28,#0b2018) fixed;background-color:#0f2a1f}
+.hero{padding-top:14px}
+.heads{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:34px 0 4px}
+.heads::before{content:"";position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(242,193,78,.38),transparent 65%)}
+.heads .face{z-index:4}
+.heads .face+.face{margin-left:-8px}
+.heads .face img{height:clamp(150px,45vw,210px)}
+.heads .face svg{width:44%;top:-19%;left:1%}
+h1{margin:10px 0 0;font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:.92;text-transform:uppercase;transform:rotate(-3deg);color:inherit}
+.names{display:block;font-size:min(9vw,46px);color:var(--gold);letter-spacing:.07em;margin-bottom:10px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.xmas{display:block;font-size:min(17vw,96px);color:#ef3b33;-webkit-text-stroke:10px #fff;paint-order:stroke fill;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4));letter-spacing:.01em}
+.sub{margin:18px 0 0;font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif;font-size:21px;font-weight:700;color:var(--cream)}
+html[lang=en] .sub{display:none}
+.when{margin-top:18px;background:var(--cream);color:var(--ink);border:3px solid #0a1c14;border-radius:16px;padding:12px 22px;font-size:21px;font-weight:800;transform:rotate(1.5deg);box-shadow:0 6px 0 #0a1c14}
+.when small{color:var(--muted);font-weight:600}
+.kicker{display:block;width:fit-content;margin:22px auto 0;background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.lead{margin-top:14px}
+.cta{border:3px solid #0a1c14;box-shadow:0 6px 0 #0a1c14}
+.cta:active{box-shadow:0 2px 0 #0a1c14}
+.host{margin-top:26px;border:2px dashed rgba(255,248,236,.3);background:rgba(23,64,46,.7)}
+.card{border:3px solid #0a1c14;box-shadow:0 7px 0 #0a1c14;margin-top:38px}
+.card h2{font-size:25px}
+.steps li::before{border:3px solid #0a1c14;box-shadow:0 3px 0 #0a1c14}
+.line{border:3px solid #0a1c14;box-shadow:0 5px 0 #0a1c14}
 </style>
 </head>
 <body>
@@ -123,14 +150,21 @@ footer{text-align:center;margin-top:34px}
   </nav>
 
   <header class="hero">
-    <svg class="st stk bob" style="left:-8px;top:-2px;width:50px;height:50px" aria-hidden="true"><use href="#i-tree"/></svg>
-    <svg class="st stk swing" style="right:-6px;top:0;width:48px;height:48px" aria-hidden="true"><use href="#i-bell"/></svg>
-    <span class="kicker" data-i18n="kicker"></span>
-    <h1 data-i18n="title"></h1>
+    <div class="heads" aria-hidden="true">
+      <svg class="st stk swing" style="left:6px;top:-14px;width:42px;height:42px"><use href="#i-star"/></svg>
+      <svg class="st stk bob" style="left:-6px;bottom:-4px;width:60px;height:60px"><use href="#i-tree"/></svg>
+      <div class="face stk bob"><img src="sayaka.webp" alt="" width="343" height="420"><svg viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div>
+      <div class="face stk bob" style="animation-delay:-1.5s"><img src="jules.webp" alt="" width="308" height="420"><svg viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div>
+      <svg class="st stk swing" style="right:0;top:-10px;width:52px;height:52px"><use href="#i-bell"/></svg>
+      <svg class="st stk bob" style="right:-4px;bottom:-4px;width:52px;height:52px;animation-delay:-1s"><use href="#i-gift"/></svg>
+    </div>
+    <h1><span class="names">Sayaka &amp; Jules</span><span class="xmas">Christmas<br>Dinner</span></h1>
+    <p class="sub" data-i18n="title"></p>
     <div class="when"><span data-i18n="date"></span> · <span id="time"></span><small data-i18n="place"></small></div>
+    <span class="kicker" data-i18n="kicker"></span>
     <p class="lead" data-i18n="lead"></p>
     <a class="cta" href="#rsvp" data-i18n="rsvpT"></a>
-    <div class="host"><div class="faces" aria-hidden="true"><div class="face stk bob"><img src="sayaka.webp" alt="" width="338" height="420"><svg viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div><div class="face stk bob" style="animation-delay:-1.5s"><img src="jules.webp" alt="" width="304" height="420"><svg viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div></div><p id="host"></p></div>
+    <div class="host"><p id="host"></p></div>
   </header>
 
   <section class="card">
@@ -210,8 +244,8 @@ footer{text-align:center;margin-top:34px}
 <script>
 /* ====== EDIT THESE ====== */
 const CONFIG = {
-  hostName: "Jules",
-  hostName2: "Sayaka",
+  hostName: "Sayaka",
+  hostName2: "Jules",
   hostRoom: "703",          // your room number
   time: "19:00",
   lineUrl: "https://line.me/ti/p/VtJ8CN472b",              // e.g. https://line.me/ti/p/xxxx  (LINE app > Add friends > QR code > Copy link)
