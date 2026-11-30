@@ -411,7 +411,8 @@ form.addEventListener("submit", async ev => {
   ev.preventDefault();
   err.hidden = true;
   if (form.website.value) return;                       // bot trap
-  if (!form.name.value.trim()){ err.textContent = T[lang].nameErr; err.hidden = false; form.name.focus(); return; }
+  const nameEl = $("#name");
+  if (!nameEl.value.trim()){ err.textContent = T[lang].nameErr; err.hidden = false; nameEl.focus(); return; }
   const data = new URLSearchParams(new FormData(form));
   data.delete("website"); data.set("lang", lang);
   send.disabled = true; send.textContent = T[lang].sending;
