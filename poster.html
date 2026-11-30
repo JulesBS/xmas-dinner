@@ -10,20 +10,20 @@ body{margin:0;font-family:"Helvetica Neue",Arial,"Hiragino Sans","PingFang SC",s
 .lights i:nth-child(4n+1){background:#ff4d4d}.lights i:nth-child(4n+2){background:#ffc530}.lights i:nth-child(4n+3){background:#3cc46d}.lights i:nth-child(4n){background:#3fa9f5}
 .ic{position:absolute;width:22mm;height:22mm;filter:drop-shadow(0 1mm 0 rgba(0,0,0,.18))}
 .titles{display:flex;flex-wrap:wrap;justify-content:center;gap:1mm 6mm;font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif;font-weight:700;color:#a92820;margin-top:4mm}
-.titles b{font-size:21pt;white-space:nowrap}.titles b.big{font-size:40pt;flex-basis:100%;line-height:1.15}
-.when{display:inline-block;margin:5mm 0 4mm;white-space:nowrap;background:#d5382f;color:#fff;font-weight:800;font-size:22pt;padding:3mm 9mm;border-radius:6mm}
-.lines{font-size:11.5pt;line-height:1.6;font-weight:600}
+.titles b{font-size:32pt;white-space:nowrap}.titles b.big{font-size:40pt;flex-basis:100%;line-height:1.15}
+.when{display:inline-block;margin:5mm 0 4mm;white-space:nowrap;background:#d5382f;color:#fff;font-weight:800;font-size:26pt;padding:3mm 9mm;border-radius:6mm}
+.lines span{display:block;margin-top:2.5mm}.scan em{font-style:normal;display:block;margin-top:3mm}.lines{font-size:16pt;line-height:1.5;font-weight:600}
 .mid{display:flex;align-items:center;justify-content:center;gap:9mm;margin-top:6mm}
 .qr{background:#fff;border:2.5mm solid #17402e;border-radius:6mm;padding:3mm}
-.qr img{display:block;width:60mm;height:60mm;image-rendering:pixelated}
-.scan{font-weight:800;font-size:15pt;color:#17402e;line-height:1.45;text-align:left}
+.qr img{display:block;width:64mm;height:64mm;image-rendering:pixelated}
+.scan{font-weight:800;font-size:20pt;color:#17402e;line-height:1.45;text-align:left}
 .scan span{font-size:30pt;display:block}
 .faces{display:flex;justify-content:center;align-items:flex-end;gap:5mm;margin-top:10mm}
 .face{position:relative;filter:drop-shadow(.8mm 0 0 #fff) drop-shadow(-.8mm 0 0 #fff) drop-shadow(0 .8mm 0 #fff) drop-shadow(0 -.8mm 0 #fff) drop-shadow(0 1mm 0 rgba(0,0,0,.25))}
 .face img{display:block;height:31mm}
 .hat{position:absolute;width:14mm;top:-6mm;left:0;transform:rotate(-18deg)}
 .sig{font-weight:800;font-size:17pt;margin-top:3mm;color:#17402e}
-.note{font-size:11pt;color:#6b7a72;margin-top:2mm}
+.note{font-size:13pt;color:#6b7a72;margin-top:2mm}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-tree" viewBox="0 0 64 64"><rect x="27" y="50" width="10" height="11" rx="2" fill="#8a5a2b"/><path d="M32 8 46 26h-7l11 14h-8l11 13H11l11-13h-8l11-14h-7z" fill="#2e9e5b" stroke="#2e9e5b" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="34" r="3" fill="#ffd24d"/><circle cx="38" cy="45" r="3" fill="#ff5a4d"/><circle cx="23" cy="47" r="2.5" fill="#6cc8ff"/><circle cx="36" cy="25" r="2.5" fill="#ff5a4d"/><path d="M32 1l2.2 4.6 5 .6-3.7 3.4 1 5L32 12.1l-4.5 2.5 1-5-3.700-3.400 5-.6z" fill="#ffd24d"/></symbol>
 <symbol id="i-bell" viewBox="0 0 64 64"><path d="M32 10c-11 0-16 9-16 20v9l-6 8h44l-6-8v-9c0-11-5-20-16-20z" fill="#f2c14e"/><rect x="8" y="45" width="48" height="6" rx="3" fill="#d9a02e"/><circle cx="32" cy="56" r="5" fill="#d9a02e"/><path d="M22 28c0-6 3-10 7-11" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 12c-5-9-16-9-15-3 1 5 9 5 15 3zm0 0c5-9 16-9 15-3-1 5-9 5-15 3z" fill="#d5382f"/><circle cx="32" cy="11" r="3.5" fill="#a92820"/></symbol>
@@ -38,18 +38,12 @@ body{margin:0;font-family:"Helvetica Neue",Arial,"Hiragino Sans","PingFang SC",s
 <div class="page">
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <svg class="ic" style="left:8mm;top:20mm;width:26mm;height:26mm"><use href="#i-tree"/></svg><svg class="ic" style="right:9mm;top:21mm"><use href="#i-bell"/></svg><svg class="ic" style="left:9mm;bottom:9mm"><use href="#i-ginger"/></svg><svg class="ic" style="right:9mm;bottom:9mm;width:25mm;height:25mm"><use href="#i-deer"/></svg>
-<div class="titles"><b class="big">クリスマスディナー</b><b>Christmas Dinner</b><b>圣诞晚餐</b><b>Bữa tối Giáng sinh</b><b>Salu-salo sa Pasko</b></div>
+<div class="titles"><b class="big">クリスマスディナー</b><b>Christmas Dinner</b></div>
 <div class="when">12/25 (金 Fri) 19:00 · Room 703</div>
-<div class="lines">
-このマンションの皆さまをご招待！一人一品持ち寄って、一緒に食べましょう。<br>
-Everyone in our building is invited! Bring one dish and let’s eat together.<br>
-诚邀本楼所有邻居！每家带一道菜，一起分享。<br>
-Mời tất cả mọi người trong tòa nhà! Mỗi nhà mang một món, cùng ăn nhé.<br>
-Imbitado ang lahat sa ating building! Magdala ng isang putahe, kain tayo.
-</div>
+<div class="lines">このマンションの皆さまをご招待！<br>一人一品持ち寄って、一緒に食べましょう。<br><span>Everyone in our building is invited!<br>Bring one dish and let’s eat together.</span></div>
 <div class="mid"><div class="qr"><img src="qr.png" alt="QR"></div>
-<div class="scan"><span>📱</span>詳しくはこちら<br>Scan for details<br>扫码了解详情<br>Quét mã để xem<br>I-scan para sa detalye</div></div>
+<div class="scan"><span>📱</span>詳しくは<br>こちら<br><em>Scan for<br>details</em></div></div>
 <div class="faces"><svg class="ic" style="position:static;width:19mm;height:19mm"><use href="#i-gift"/></svg><div class="face"><img src="sayaka.webp" alt=""><svg class="hat" viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div><div class="face"><img src="jules.webp" alt=""><svg class="hat" viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div><svg class="ic" style="position:static;width:19mm;height:19mm"><use href="#i-pot"/></svg></div>
 <div class="sig">Jules &amp; Sayaka · 703</div>
-<div class="note">参加無料 · Free · 免费 · Miễn phí · Libre</div>
+<div class="note">参加無料 · Free</div>
 </div></body></html>
