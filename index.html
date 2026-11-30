@@ -220,8 +220,8 @@ body{overflow-x:clip}
         <label style="margin:0"><input type="radio" name="coming" value="maybe"><span data-i18n="maybe"></span></label>
       </div>
 
-      <label for="room" data-i18n="room"></label>
-      <input type="text" id="room" name="room" inputmode="numeric" maxlength="8" autocomplete="off" required data-i18n-ph="roomPh">
+      <label for="name" data-i18n="name"></label>
+      <input type="text" id="name" name="name" maxlength="60" autocomplete="nickname" required>
 
       <div class="lbl" id="countLbl" data-i18n="count"></div>
       <div class="stepper" role="group" aria-labelledby="countLbl">
@@ -231,8 +231,8 @@ body{overflow-x:clip}
         <input type="hidden" name="count" id="count" value="1">
       </div>
 
-      <label for="name"><span data-i18n="name"></span><em data-i18n="optional"></em></label>
-      <input type="text" id="name" name="name" maxlength="60" autocomplete="nickname">
+      <label for="room"><span data-i18n="room"></span><em data-i18n="optional"></em></label>
+      <input type="text" id="room" name="room" inputmode="numeric" maxlength="8" autocomplete="off" data-i18n-ph="roomPh">
 
       <label for="dish"><span data-i18n="dish"></span><em data-i18n="optional"></em></label>
       <input type="text" id="dish" name="dish" maxlength="120" data-i18n-ph="dishPh">
@@ -286,7 +286,7 @@ room:"Your room number",roomPh:"e.g. 302",count:"How many people?",name:"Your na
 dish:"What might you bring?",dishPh:"e.g. spring rolls, dessert, drinks… (decide later is OK)",
 diet:"Anything you can't eat?",dietPh:"e.g. no pork, vegetarian, allergies",msg:"Question or message",optional:"optional",
 send:"Send 🎄",sending:"Sending…",thanksT:"Thank you! See you on the 25th!",thanksD:"Come to room {room} on December 25 at {time}. We can't wait to meet you!",
-line:"Questions? Message me on LINE",err:"Sorry, it didn't send. Please try again.",roomErr:"Please enter your room number."},
+line:"Questions? Message me on LINE",err:"Sorry, it didn't send. Please try again.",nameErr:"Please enter your name.",roomErr:"Please enter your room number."},
 
 ja:{kicker:"このマンションにお住まいの皆さまへ",title:"クリスマスディナー",date:"12月25日（金）",from:"{time}〜",place:"場所：このマンション内",
 lead:"一緒にごはんを食べませんか？一人一品持ち寄って、みんなでシェアする食事会です。ご近所さんと知り合うきっかけに。",
@@ -301,7 +301,7 @@ room:"部屋番号",roomPh:"例：302",count:"何名で参加しますか？",na
 dish:"持ってくる予定の料理",dishPh:"例：春巻き、デザート、飲み物…（後で決めてもOK）",
 diet:"食べられないもの",dietPh:"例：豚肉NG、ベジタリアン、アレルギー",msg:"質問・メッセージ",optional:"任意",
 send:"送信する 🎄",sending:"送信中…",thanksT:"ありがとうございます！25日にお会いしましょう！",thanksD:"12月25日{time}に{room}号室へお越しください。お会いできるのを楽しみにしています！",
-line:"質問はLINEでどうぞ",err:"送信できませんでした。もう一度お試しください。",roomErr:"部屋番号を入力してください。"},
+line:"質問はLINEでどうぞ",err:"送信できませんでした。もう一度お試しください。",nameErr:"お名前を入力してください。",roomErr:"部屋番号を入力してください。"},
 
 zh:{kicker:"致本楼的各位邻居",title:"圣诞晚餐",date:"12月25日（星期五）",from:"{time} 开始",place:"地点：就在本楼内",
 lead:"一起吃顿饭吧！每家带一道菜，大家一起分享。来认识一下您的邻居。",
@@ -316,7 +316,7 @@ room:"您的房间号",roomPh:"例如：302",count:"几个人来？",name:"姓�
 dish:"您可能带什么？",dishPh:"例如：春卷、甜点、饮料…（可以以后再决定）",
 diet:"有什么不能吃的吗？",dietPh:"例如：不吃猪肉、素食、过敏",msg:"问题或留言",optional:"选填",
 send:"发送 🎄",sending:"发送中…",thanksT:"谢谢！25日见！",thanksD:"12月25日{time}，请到{room}号室来。期待与您见面！",
-line:"有问题？用LINE联系我",err:"抱歉，发送失败，请再试一次。",roomErr:"请填写房间号。"},
+line:"有问题？用LINE联系我",err:"抱歉，发送失败，请再试一次。",nameErr:"请填写姓名。",roomErr:"请填写房间号。"},
 
 vi:{kicker:"Dành cho mọi người trong tòa nhà",title:"Bữa tối Giáng sinh",date:"Thứ Sáu, ngày 25 tháng 12",from:"từ {time}",place:"Ngay trong tòa nhà của chúng ta",
 lead:"Cùng ăn tối nhé! Mỗi nhà mang một món, tất cả cùng chia sẻ. Hãy đến làm quen với hàng xóm.",
@@ -331,7 +331,7 @@ room:"Số phòng của bạn",roomPh:"Ví dụ: 302",count:"Bao nhiêu người
 dish:"Bạn định mang món gì?",dishPh:"Ví dụ: chả giò, tráng miệng, đồ uống… (quyết định sau cũng được)",
 diet:"Có món gì bạn không ăn được không?",dietPh:"Ví dụ: không ăn thịt lợn, ăn chay, dị ứng",msg:"Câu hỏi hoặc lời nhắn",optional:"không bắt buộc",
 send:"Gửi 🎄",sending:"Đang gửi…",thanksT:"Cảm ơn bạn! Hẹn gặp ngày 25 nhé!",thanksD:"Hãy đến phòng {room} lúc {time} ngày 25 tháng 12. Chúng tôi rất mong được gặp bạn!",
-line:"Có câu hỏi? Nhắn tôi qua LINE",err:"Xin lỗi, chưa gửi được. Vui lòng thử lại.",roomErr:"Vui lòng nhập số phòng."},
+line:"Có câu hỏi? Nhắn tôi qua LINE",err:"Xin lỗi, chưa gửi được. Vui lòng thử lại.",nameErr:"Vui lòng nhập tên của bạn.",roomErr:"Vui lòng nhập số phòng."},
 
 tl:{kicker:"Para sa lahat ng nakatira sa ating building",title:"Salu-salo sa Pasko",date:"Biyernes, Disyembre 25",from:"simula {time}",place:"Dito mismo sa ating building",
 lead:"Kain tayo nang sama-sama! Bawat isa ay magdadala ng isang putahe at pagsasaluhan natin lahat. Halika't kilalanin ang mga kapitbahay.",
@@ -346,7 +346,7 @@ room:"Numero ng iyong room",roomPh:"Hal. 302",count:"Ilang tao kayo?",name:"Pang
 dish:"Ano ang maaari mong dalhin?",dishPh:"Hal. lumpia, panghimagas, inumin… (puwedeng magpasya mamaya)",
 diet:"May hindi ka ba puwedeng kainin?",dietPh:"Hal. bawal ang baboy, vegetarian, allergy",msg:"Tanong o mensahe",optional:"opsyonal",
 send:"Ipadala 🎄",sending:"Ipinapadala…",thanksT:"Salamat! Kita-kits sa ika-25!",thanksD:"Pumunta sa room {room} sa Disyembre 25, {time}. Sabik na kaming makilala kayo!",
-line:"May tanong? I-message ako sa LINE",err:"Paumanhin, hindi naipadala. Pakisubukan muli.",roomErr:"Pakilagay ang numero ng iyong room."}
+line:"May tanong? I-message ako sa LINE",err:"Paumanhin, hindi naipadala. Pakisubukan muli.",nameErr:"Pakilagay ang iyong pangalan.",roomErr:"Pakilagay ang numero ng iyong room."}
 };
 
 const $ = s => document.querySelector(s);
@@ -411,7 +411,7 @@ form.addEventListener("submit", async ev => {
   ev.preventDefault();
   err.hidden = true;
   if (form.website.value) return;                       // bot trap
-  if (!form.room.value.trim()){ err.textContent = T[lang].roomErr; err.hidden = false; form.room.focus(); return; }
+  if (!form.name.value.trim()){ err.textContent = T[lang].nameErr; err.hidden = false; form.name.focus(); return; }
   const data = new URLSearchParams(new FormData(form));
   data.delete("website"); data.set("lang", lang);
   send.disabled = true; send.textContent = T[lang].sending;
