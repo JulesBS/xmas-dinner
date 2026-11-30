@@ -13,8 +13,8 @@ function doPost(e) {
     let v = ss.getSheetByName("Visits");
     if (!v) {
       v = ss.insertSheet("Visits");
-      v.appendRow(["Time", "Source", "Language", "Repeat visit", "", "QR scans", "QR scans (new phones)", "Other visits"]);
-      v.getRange("F2:H2").setFormulas([['=COUNTIF(B:B,"qr")', '=COUNTIFS(B:B,"qr",D:D,"no")', '=COUNTIF(B:B,"direct")']]);
+      v.appendRow(["Time", "Source", "Language", "Repeat visit", "", "QR scans", "New visits (QR)", "Direct visits", "New visits (direct)", "Return visits", "New visits (total)"]);
+      v.getRange("F2:K2").setFormulas([['=COUNTIF(B:B,"qr")', '=COUNTIFS(B:B,"qr",D:D,"no")', '=COUNTIF(B:B,"direct")', '=COUNTIFS(B:B,"direct",D:D,"no")', '=COUNTIF(D:D,"yes")', '=COUNTIF(D:D,"no")']]);
     }
     v.appendRow([new Date(), p.src === "qr" ? "qr" : "direct", safe(p.lang).slice(0, 4), p.repeat === "yes" ? "yes" : "no"]);
     return ContentService.createTextOutput("ok");
