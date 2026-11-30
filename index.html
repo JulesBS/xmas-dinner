@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2a1f">
+<title>Christmas Dinner 🎄</title>
+<style>
+:root{--night:#0f2a1f;--pine:#17402e;--cream:#fff8ec;--ink:#22302a;--red:#d5382f;--red-d:#a92820;--gold:#f2c14e;--muted:#6b7a72}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC",Roboto,sans-serif;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:0 16px 48px;position:relative;z-index:2}
+
+/* lights */
+.lights{position:relative;height:46px;display:flex;justify-content:space-around;padding:0 6px;border-top:3px solid #0a1c14;z-index:3}
+.lights i{width:14px;height:20px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:8px;position:relative;animation:blink 1.6s infinite}
+.lights i::before{content:"";position:absolute;top:-8px;left:4px;width:6px;height:8px;background:#0a1c14;border-radius:2px}
+.lights i:nth-child(4n+1){background:#ff4d4d;color:#ff4d4d}
+.lights i:nth-child(4n+2){background:#ffd24d;color:#ffd24d;animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#4dd17a;color:#4dd17a;animation-delay:.8s}
+.lights i:nth-child(4n){background:#4db8ff;color:#4db8ff;animation-delay:1.2s}
+.lights i:nth-child(odd){margin-top:14px}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 14px 4px currentColor}50%{opacity:.35;box-shadow:0 0 2px 0 currentColor}}
+
+/* snow */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow b{position:absolute;top:-30px;font-weight:400;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh) rotate(360deg)}}
+
+/* language picker */
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0 4px}
+.langs button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,248,236,.35);background:transparent;color:var(--cream);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+
+/* hero */
+.hero{text-align:center;padding:26px 0 8px;position:relative}
+.kicker{display:inline-block;background:var(--red);padding:4px 14px;border-radius:999px;font-size:14px;font-weight:700}
+input{text-overflow:ellipsis}input::placeholder{font-size:15px}
+h1{font-size:clamp(30px,9.4vw,50px);line-height:1.1;margin:16px 0 14px;font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif;color:#fff}
+.when{display:inline-block;border:2px dashed var(--gold);border-radius:16px;padding:10px 18px;font-weight:700;font-size:19px;color:var(--gold)}
+.when small{display:block;color:var(--cream);font-weight:500;font-size:15px}
+.lead{font-size:19px;margin:18px 0 6px}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--red);color:#fff;font-weight:800;font-size:20px;padding:16px;border-radius:16px;margin:18px 0 0;box-shadow:0 5px 0 var(--red-d);border:0;width:100%;font-family:inherit;cursor:pointer}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.cta[disabled]{opacity:.6}
+
+/* stickers */
+.st{position:absolute;width:56px;height:56px;pointer-events:none;z-index:3}
+.stk{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 0 rgba(0,0,0,.28))}
+.bob{animation:bob 3s ease-in-out infinite}
+.swing{animation:swing 2.4s ease-in-out infinite;transform-origin:50% 0}
+.spin{animation:spin 9s linear infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(6deg)}}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* cards */
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:22px 20px;margin-top:30px;position:relative}
+.card h2{margin:0 0 12px;font-size:23px;font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif;color:var(--red-d)}
+.card p{margin:0}
+.host{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;background:var(--pine);border-radius:18px;padding:16px;margin-top:126px;font-size:16px}
+.faces{display:flex;gap:14px;align-items:flex-end;margin-top:-84px}
+.face{position:relative}
+.face img{display:block;height:124px;width:auto}
+.face svg{position:absolute;width:54px;top:-24px;left:0;transform:rotate(-18deg)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 54px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:19px}
+.steps strong{display:block;font-size:18px}
+.steps span{color:var(--muted);font-size:15.5px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{padding:7px 0 7px 34px;position:relative}
+.ticks li::before{content:"🎁";position:absolute;left:0}
+
+/* form */
+label,.lbl{display:block;font-weight:700;margin:16px 0 6px}
+label em,.lbl em{font-style:normal;font-weight:500;color:var(--muted);font-size:14px;margin-left:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid #dccfb8;border-radius:13px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea{min-height:76px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:13px 8px;border:2px solid #dccfb8;border-radius:13px;font-weight:700;background:#fff;cursor:pointer}
+.seg input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--gold)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:0;background:var(--pine);color:#fff;font-size:26px;font-weight:700;cursor:pointer}
+.stepper output{font-size:28px;font-weight:800;min-width:40px;text-align:center}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--red-d);font-weight:700;margin-top:10px}
+.thanks{text-align:center}
+.thanks .big{font-size:64px;display:inline-block}
+.line{display:block;text-align:center;text-decoration:none;background:#06c755;color:#fff;font-weight:800;padding:15px;border-radius:16px;margin-top:22px}
+footer{text-align:center;margin-top:34px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-tree" viewBox="0 0 64 64"><rect x="27" y="50" width="10" height="11" rx="2" fill="#8a5a2b"/><path d="M32 8 46 26h-7l11 14h-8l11 13H11l11-13h-8l11-14h-7z" fill="#2e9e5b" stroke="#2e9e5b" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="34" r="3" fill="#ffd24d"/><circle cx="38" cy="45" r="3" fill="#ff5a4d"/><circle cx="23" cy="47" r="2.5" fill="#6cc8ff"/><circle cx="36" cy="25" r="2.5" fill="#ff5a4d"/><path d="M32 1l2.2 4.6 5 .6-3.7 3.4 1 5L32 12.1l-4.5 2.5 1-5-3.700-3.400 5-.6z" fill="#ffd24d"/></symbol>
+<symbol id="i-bell" viewBox="0 0 64 64"><path d="M32 10c-11 0-16 9-16 20v9l-6 8h44l-6-8v-9c0-11-5-20-16-20z" fill="#f2c14e"/><rect x="8" y="45" width="48" height="6" rx="3" fill="#d9a02e"/><circle cx="32" cy="56" r="5" fill="#d9a02e"/><path d="M22 28c0-6 3-10 7-11" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 12c-5-9-16-9-15-3 1 5 9 5 15 3zm0 0c5-9 16-9 15-3-1 5-9 5-15 3z" fill="#d5382f"/><circle cx="32" cy="11" r="3.5" fill="#a92820"/></symbol>
+<symbol id="i-gift" viewBox="0 0 64 64"><rect x="10" y="28" width="44" height="31" rx="4" fill="#d5382f"/><rect x="6" y="19" width="52" height="12" rx="3" fill="#ea5a4f"/><rect x="28" y="19" width="8" height="40" fill="#ffd24d"/><path d="M32 19c-4-11-17-13-17-6 0 6 10 6 17 6zm0 0c4-11 17-13 17-6 0 6-10 6-17 6z" fill="#ffd24d" stroke="#f2a93b" stroke-width="1.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 5l8 17.3 19 2.3-14 13 3.700 18.700L32 47l-16.700 9.3L19 37.6 5 24.6l19-2.3z" fill="#ffd24d" stroke="#f2a93b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="31" r="2.2" fill="#7a4b00"/><circle cx="37" cy="31" r="2.2" fill="#7a4b00"/><path d="M27 37q5 5 10 0" stroke="#7a4b00" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="36" r="2.5" fill="#ff9d7a" opacity=".7"/><circle cx="41.5" cy="36" r="2.5" fill="#ff9d7a" opacity=".7"/></symbol>
+<symbol id="i-deer" viewBox="0 0 64 64"><path d="M22 24c-5-4-9-9-8-17m3 11c-4 0-7-2-9-5M42 24c5-4 9-9 8-17m-3 11c4 0 7-2 9-5" stroke="#8a5a2b" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="31" rx="7" ry="4.5" fill="#b9793f" transform="rotate(-20 13 31)"/><ellipse cx="51" cy="31" rx="7" ry="4.5" fill="#b9793f" transform="rotate(20 51 31)"/><ellipse cx="32" cy="40" rx="17" ry="20" fill="#c98a4b"/><ellipse cx="32" cy="50" rx="11" ry="9" fill="#f0d2ad"/><circle cx="32" cy="45" r="5.5" fill="#e3342b"/><circle cx="30.5" cy="43.5" r="1.5" fill="#fff" opacity=".8"/><circle cx="25" cy="34" r="2.6" fill="#2a1a0a"/><circle cx="39" cy="34" r="2.6" fill="#2a1a0a"/><path d="M27 53q5 4 10 0" stroke="#8a5a2b" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-pot" viewBox="0 0 64 64"><path d="M22 21c-4-5 4-7 0-13M32 21c-4-5 4-7 0-13M42 21c-4-5 4-7 0-13" stroke="#9fc5b3" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M10 31h44v10c0 11-8 17-22 17S10 52 10 41z" fill="#d5382f"/><rect x="6" y="27" width="52" height="7" rx="3.5" fill="#a92820"/><rect x="1" y="36" width="10" height="5" rx="2.5" fill="#a92820"/><rect x="53" y="36" width="10" height="5" rx="2.5" fill="#a92820"/><path d="M18 41c0 6 3 9 7 10" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-ginger" viewBox="0 0 64 64"><g fill="#c98346"><circle cx="32" cy="16" r="11.5"/><path d="M12 28h40a5 5 0 010 10H41v6l8 11a5 5 0 01-8 6l-9-12-9 12a5 5 0 01-8-6l8-11v-6H12a5 5 0 010-10z"/></g><circle cx="28" cy="14" r="1.8" fill="#fff"/><circle cx="36" cy="14" r="1.8" fill="#fff"/><path d="M27 19q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="32" r="2.3" fill="#e3342b"/><circle cx="32" cy="40" r="2.3" fill="#2e9e5b"/><path d="M12 31l2 4 2-4M48 31l2 4 2-4M20 55l3 2 1-4M44 53l1 4 3-2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cane" viewBox="0 0 64 64"><path d="M24 57V23a11 11 0 0122 0v5" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M24 57V23a11 11 0 0122 0v5" stroke="#e3342b" stroke-width="11" fill="none" stroke-dasharray="7 9"/></symbol>
+<symbol id="i-ball" viewBox="0 0 64 64"><rect x="27" y="9" width="10" height="9" rx="2" fill="#f2c14e"/><circle cx="32" cy="7" r="4" fill="none" stroke="#f2c14e" stroke-width="2.5"/><circle cx="32" cy="38" r="21" fill="#3fa9f5"/><path d="M12 33l7 6 6.5-6 6.5 6 6.5-6 6.5 6 7-6" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 28c2-5 6-8 10-9" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="snow" aria-hidden="true" id="snow"></div>
+
+<main>
+  <nav class="langs" aria-label="Language">
+    <button data-lang="ja">日本語</button>
+    <button data-lang="en">English</button>
+    <button data-lang="zh">中文</button>
+    <button data-lang="vi">Tiếng Việt</button>
+    <button data-lang="tl">Tagalog</button>
+  </nav>
+
+  <header class="hero">
+    <svg class="st stk bob" style="left:-8px;top:-2px;width:50px;height:50px" aria-hidden="true"><use href="#i-tree"/></svg>
+    <svg class="st stk swing" style="right:-6px;top:0;width:48px;height:48px" aria-hidden="true"><use href="#i-bell"/></svg>
+    <span class="kicker" data-i18n="kicker"></span>
+    <h1 data-i18n="title"></h1>
+    <div class="when"><span data-i18n="date"></span> · <span id="time"></span><small data-i18n="place"></small></div>
+    <p class="lead" data-i18n="lead"></p>
+    <a class="cta" href="#rsvp" data-i18n="rsvpT"></a>
+    <div class="host"><div class="faces" aria-hidden="true"><div class="face stk bob"><img src="sayaka.webp" alt="" width="338" height="420"><svg viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div><div class="face stk bob" style="animation-delay:-1.5s"><img src="jules.webp" alt="" width="304" height="420"><svg viewBox="0 0 60 50"><path d="M8 38Q22 2 48 10Q40 14 46 38Z" fill="#d5382f"/><rect x="4" y="34" width="46" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="11" r="6" fill="#fff"/></svg></div></div><p id="host"></p></div>
+  </header>
+
+  <section class="card">
+    <svg class="st stk bob" style="right:10px;top:-30px" aria-hidden="true"><use href="#i-pot"/></svg>
+    <h2 data-i18n="how"></h2>
+    <ol class="steps">
+      <li><strong data-i18n="s1t"></strong><span data-i18n="s1d"></span></li>
+      <li><strong data-i18n="s2t"></strong><span data-i18n="s2d"></span></li>
+      <li><strong data-i18n="s3t"></strong><span data-i18n="s3d"></span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <svg class="st stk bob" style="right:12px;top:-30px" aria-hidden="true"><use href="#i-ginger"/></svg>
+    <h2 data-i18n="good"></h2>
+    <ul class="ticks">
+      <li data-i18n="g1"></li><li data-i18n="g2"></li><li data-i18n="g3"></li><li data-i18n="g4"></li><li data-i18n="g5"></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <svg class="st stk swing" style="right:10px;top:-26px" aria-hidden="true"><use href="#i-star"/></svg>
+    <h2 data-i18n="whatT" style="padding-right:44px"></h2>
+    <p data-i18n="whatD"></p>
+  </section>
+
+  <section class="card" id="rsvp">
+    <svg class="st stk bob" style="right:8px;top:-34px;width:62px;height:62px" aria-hidden="true"><use href="#i-deer"/></svg>
+    <form id="form" novalidate>
+      <h2 data-i18n="rsvpT"></h2>
+      <p data-i18n="rsvpSub" style="color:var(--muted)"></p>
+
+      <div class="seg" style="margin-top:16px">
+        <label style="margin:0"><input type="radio" name="coming" value="yes" checked><span data-i18n="yes"></span></label>
+        <label style="margin:0"><input type="radio" name="coming" value="maybe"><span data-i18n="maybe"></span></label>
+      </div>
+
+      <label for="room" data-i18n="room"></label>
+      <input type="text" id="room" name="room" inputmode="numeric" maxlength="8" autocomplete="off" required data-i18n-ph="roomPh">
+
+      <div class="lbl" id="countLbl" data-i18n="count"></div>
+      <div class="stepper" role="group" aria-labelledby="countLbl">
+        <button type="button" id="minus" aria-label="−">−</button>
+        <output id="countOut">1</output>
+        <button type="button" id="plus" aria-label="+">+</button>
+        <input type="hidden" name="count" id="count" value="1">
+      </div>
+
+      <label for="name"><span data-i18n="name"></span><em data-i18n="optional"></em></label>
+      <input type="text" id="name" name="name" maxlength="60" autocomplete="nickname">
+
+      <label for="dish"><span data-i18n="dish"></span><em data-i18n="optional"></em></label>
+      <input type="text" id="dish" name="dish" maxlength="120" data-i18n-ph="dishPh">
+
+      <label for="diet"><span data-i18n="diet"></span><em data-i18n="optional"></em></label>
+      <input type="text" id="diet" name="diet" maxlength="120" data-i18n-ph="dietPh">
+
+      <label for="message"><span data-i18n="msg"></span><em data-i18n="optional"></em></label>
+      <textarea id="message" name="message" maxlength="500"></textarea>
+
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="cta" id="send" data-i18n="send"></button>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <svg class="stk bob" style="width:96px;height:96px" aria-hidden="true"><use href="#i-gift"/></svg>
+      <h2 data-i18n="thanksT" tabindex="-1" id="thanksT"></h2>
+      <p data-i18n="thanksD"></p>
+    </div>
+
+    <a class="line" id="line" target="_blank" rel="noopener" data-i18n="line" hidden></a>
+  </section>
+
+  <footer aria-hidden="true"><svg class="stk bob" style="width:44px;height:44px;margin:0 5px;animation-delay:-0.0s"><use href="#i-ball"/></svg><svg class="stk bob" style="width:44px;height:44px;margin:0 5px;animation-delay:-0.6s"><use href="#i-cane"/></svg><svg class="stk bob" style="width:44px;height:44px;margin:0 5px;animation-delay:-1.2s"><use href="#i-gift"/></svg><svg class="stk bob" style="width:44px;height:44px;margin:0 5px;animation-delay:-1.7999999999999998s"><use href="#i-tree"/></svg><svg class="stk bob" style="width:44px;height:44px;margin:0 5px;animation-delay:-2.4s"><use href="#i-ginger"/></svg></footer>
+</main>
+
+<script>
+/* ====== EDIT THESE ====== */
+const CONFIG = {
+  hostName: "Jules",
+  hostName2: "Sayaka",
+  hostRoom: "000",          // your room number
+  time: "19:00",
+  lineUrl: "",              // e.g. https://line.me/ti/p/xxxx  (LINE app > Add friends > QR code > Copy link)
+  endpoint: ""              // Google Apps Script web-app URL (see apps-script.gs). Empty = demo mode.
+};
+/* ======================== */
+
+const T = {
+en:{kicker:"For everyone in our building",title:"Christmas Dinner",date:"Friday, December 25",from:"from {time}",place:"Right here in our building",
+lead:"Let's eat together! Everyone brings one dish and we share everything. Come and meet your neighbors.",
+host:"Hi! We're {name} and {name2}, your neighbors in room {room}. Most of us have never met — let's change that over good food.",
+how:"How it works",s1t:"Tell me you're coming",s1d:"Fill in the short form below. It takes 30 seconds.",
+s2t:"Bring one dish",s2d:"Something from your country would be wonderful! Store-bought food, snacks or drinks are great too.",
+s3t:"Eat and enjoy together",s3d:"We put everything on the table and share. That's it!",
+good:"Don't worry",g1:"It's free. No gifts needed.",g2:"Family, kids and partners are welcome.",g3:"You don't need to speak English or Japanese. Food is our common language!",g4:"Can't cook? No problem — just come.",g5:"Stay 30 minutes or the whole evening, as you like.",
+whatT:"What is a Christmas dinner?",whatD:"In Europe, Christmas is the day when family and friends sit around one big table, share good food and spend a warm evening together. I'd love to share that with you.",
+rsvpT:"Will you come?",rsvpSub:"Please answer by December 20.",yes:"Yes, I'll come!",maybe:"Maybe",
+room:"Your room number",roomPh:"e.g. 302",count:"How many people?",name:"Your name or nickname",
+dish:"What might you bring?",dishPh:"e.g. spring rolls, dessert, drinks… (decide later is OK)",
+diet:"Anything you can't eat?",dietPh:"e.g. no pork, vegetarian, allergies",msg:"Question or message",optional:"optional",
+send:"Send 🎄",sending:"Sending…",thanksT:"Thank you! See you on the 25th!",thanksD:"Before the dinner, I'll put a note with the details in your mailbox.",
+line:"Questions? Message me on LINE",err:"Sorry, it didn't send. Please try again.",roomErr:"Please enter your room number."},
+
+ja:{kicker:"このマンションにお住まいの皆さまへ",title:"クリスマスディナー",date:"12月25日（金）",from:"{time}〜",place:"場所：このマンション内",
+lead:"一緒にごはんを食べませんか？一人一品持ち寄って、みんなでシェアする食事会です。ご近所さんと知り合うきっかけに。",
+host:"こんにちは！{room}号室の{name}と{name2}です。まだお会いしたことのない方がほとんどですが、おいしいごはんを囲んで仲良くなれたら嬉しいです。",
+how:"参加方法",s1t:"参加を知らせる",s1d:"下のフォームに入力するだけ。30秒で終わります。",
+s2t:"一品持ってくる",s2d:"出身の国や地元の料理だと嬉しいです！買ってきたもの、お菓子、飲み物でも大歓迎。",
+s3t:"みんなで食べて楽しむ",s3d:"テーブルに並べて、みんなで分け合います。それだけです！",
+good:"ご安心ください",g1:"参加無料。プレゼントは不要です。",g2:"ご家族、お子さま、パートナーも歓迎です。",g3:"英語や日本語が話せなくても大丈夫。料理が共通の言葉です！",g4:"料理が苦手でも大丈夫。手ぶらでもどうぞ。",g5:"30分だけでも、最後まででも、ご自由に。",
+whatT:"クリスマスディナーとは？",whatD:"ヨーロッパのクリスマスは、家族や友人が大きなテーブルを囲み、おいしい料理を分け合って、あたたかい夜を過ごす日です。その時間を皆さんと分かち合いたいと思っています。",
+rsvpT:"参加しませんか？",rsvpSub:"12月20日までにお返事ください。",yes:"参加します！",maybe:"たぶん",
+room:"部屋番号",roomPh:"例：302",count:"何名で参加しますか？",name:"お名前（ニックネーム可）",
+dish:"持ってくる予定の料理",dishPh:"例：春巻き、デザート、飲み物…（後で決めてもOK）",
+diet:"食べられないもの",dietPh:"例：豚肉NG、ベジタリアン、アレルギー",msg:"質問・メッセージ",optional:"任意",
+send:"送信する 🎄",sending:"送信中…",thanksT:"ありがとうございます！25日にお会いしましょう！",thanksD:"当日までに、詳細を書いたメモを郵便受けに入れておきます。",
+line:"質問はLINEでどうぞ",err:"送信できませんでした。もう一度お試しください。",roomErr:"部屋番号を入力してください。"},
+
+zh:{kicker:"致本楼的各位邻居",title:"圣诞晚餐",date:"12月25日（星期五）",from:"{time} 开始",place:"地点：就在本楼内",
+lead:"一起吃顿饭吧！每家带一道菜，大家一起分享。来认识一下您的邻居。",
+host:"您好！我们是住在{room}号室的{name}和{name2}。大家大多还没见过面——让我们通过美食认识彼此吧。",
+how:"怎么参加",s1t:"告诉我您会来",s1d:"填写下面的简短表格，只需30秒。",
+s2t:"带一道菜",s2d:"如果是您家乡的菜就太好了！买来的食物、零食或饮料也很欢迎。",
+s3t:"一起吃，一起开心",s3d:"把所有的菜放在桌上，大家一起分享。就这么简单！",
+good:"请放心",g1:"免费参加，不需要带礼物。",g2:"欢迎带家人、孩子和伴侣。",g3:"不会说英语或日语也没关系，美食就是我们共同的语言！",g4:"不会做菜？没关系，人来就好。",g5:"待30分钟或整个晚上都可以，随您方便。",
+whatT:"什么是圣诞晚餐？",whatD:"在欧洲，圣诞节是家人和朋友围坐在一张大桌子旁，分享美食、共度温暖夜晚的日子。我很想和大家分享这样的时光。",
+rsvpT:"您会来吗？",rsvpSub:"请在12月20日前回复。",yes:"我会来！",maybe:"可能会来",
+room:"您的房间号",roomPh:"例如：302",count:"几个人来？",name:"姓名或昵称",
+dish:"您可能带什么？",dishPh:"例如：春卷、甜点、饮料…（可以以后再决定）",
+diet:"有什么不能吃的吗？",dietPh:"例如：不吃猪肉、素食、过敏",msg:"问题或留言",optional:"选填",
+send:"发送 🎄",sending:"发送中…",thanksT:"谢谢！25日见！",thanksD:"晚餐前，我会把写有详细信息的便条放进您的信箱。",
+line:"有问题？用LINE联系我",err:"抱歉，发送失败，请再试一次。",roomErr:"请填写房间号。"},
+
+vi:{kicker:"Dành cho mọi người trong tòa nhà",title:"Bữa tối Giáng sinh",date:"Thứ Sáu, ngày 25 tháng 12",from:"từ {time}",place:"Ngay trong tòa nhà của chúng ta",
+lead:"Cùng ăn tối nhé! Mỗi nhà mang một món, tất cả cùng chia sẻ. Hãy đến làm quen với hàng xóm.",
+host:"Xin chào! Chúng tôi là {name} và {name2}, hàng xóm của bạn ở phòng {room}. Hầu hết chúng ta chưa từng gặp nhau — hãy làm quen qua những món ăn ngon nhé.",
+how:"Cách tham gia",s1t:"Báo cho tôi biết bạn sẽ đến",s1d:"Điền vào mẫu ngắn bên dưới. Chỉ mất 30 giây.",
+s2t:"Mang một món ăn",s2d:"Một món từ quê hương bạn thì thật tuyệt! Đồ ăn mua sẵn, bánh kẹo hay đồ uống cũng rất hoan nghênh.",
+s3t:"Cùng ăn và vui vẻ",s3d:"Chúng ta bày tất cả lên bàn và cùng chia sẻ. Vậy thôi!",
+good:"Đừng lo nhé",g1:"Miễn phí. Không cần mang quà.",g2:"Gia đình, trẻ em và người thân đều được chào đón.",g3:"Không cần biết tiếng Anh hay tiếng Nhật. Món ăn là ngôn ngữ chung của chúng ta!",g4:"Không biết nấu ăn? Không sao — cứ đến thôi.",g5:"Ở lại 30 phút hay cả buổi tối, tùy bạn.",
+whatT:"Bữa tối Giáng sinh là gì?",whatD:"Ở châu Âu, Giáng sinh là ngày gia đình và bạn bè quây quần bên một chiếc bàn lớn, chia sẻ món ngon và cùng nhau trải qua một buổi tối ấm áp. Tôi rất muốn chia sẻ điều đó với các bạn.",
+rsvpT:"Bạn sẽ đến chứ?",rsvpSub:"Vui lòng trả lời trước ngày 20 tháng 12.",yes:"Tôi sẽ đến!",maybe:"Có thể",
+room:"Số phòng của bạn",roomPh:"Ví dụ: 302",count:"Bao nhiêu người?",name:"Tên hoặc biệt danh",
+dish:"Bạn định mang món gì?",dishPh:"Ví dụ: chả giò, tráng miệng, đồ uống… (quyết định sau cũng được)",
+diet:"Có món gì bạn không ăn được không?",dietPh:"Ví dụ: không ăn thịt lợn, ăn chay, dị ứng",msg:"Câu hỏi hoặc lời nhắn",optional:"không bắt buộc",
+send:"Gửi 🎄",sending:"Đang gửi…",thanksT:"Cảm ơn bạn! Hẹn gặp ngày 25 nhé!",thanksD:"Trước bữa tối, tôi sẽ để một tờ giấy ghi thông tin chi tiết vào hộp thư của bạn.",
+line:"Có câu hỏi? Nhắn tôi qua LINE",err:"Xin lỗi, chưa gửi được. Vui lòng thử lại.",roomErr:"Vui lòng nhập số phòng."},
+
+tl:{kicker:"Para sa lahat ng nakatira sa ating building",title:"Salu-salo sa Pasko",date:"Biyernes, Disyembre 25",from:"simula {time}",place:"Dito mismo sa ating building",
+lead:"Kain tayo nang sama-sama! Bawat isa ay magdadala ng isang putahe at pagsasaluhan natin lahat. Halika't kilalanin ang mga kapitbahay.",
+host:"Hi! Kami sina {name} at {name2}, mga kapitbahay ninyo sa room {room}. Karamihan sa atin ay hindi pa nagkikita — magkakilala tayo habang kumakain ng masarap.",
+how:"Paano sumali",s1t:"Sabihin na darating ka",s1d:"Sagutan ang maikling form sa ibaba. 30 segundo lang.",
+s2t:"Magdala ng isang putahe",s2d:"Mas masaya kung pagkain mula sa inyong bansa! Puwede rin ang biniling pagkain, meryenda o inumin.",
+s3t:"Kumain at magsaya nang sama-sama",s3d:"Ilalagay natin lahat sa mesa at pagsasaluhan. Ganoon lang!",
+good:"Huwag mag-alala",g1:"Libre ito. Hindi kailangan ng regalo.",g2:"Welcome ang pamilya, mga bata at partner.",g3:"Hindi kailangang marunong mag-English o mag-Japanese. Pagkain ang ating wika!",g4:"Hindi marunong magluto? Walang problema — pumunta ka lang.",g5:"30 minuto man o buong gabi, ikaw ang bahala.",
+whatT:"Ano ang Christmas dinner?",whatD:"Sa Europa, ang Pasko ay araw kung kailan ang pamilya at mga kaibigan ay nagtitipon sa isang malaking mesa, nagsasalo ng masarap na pagkain at nagpapalipas ng masayang gabi. Gusto kong ibahagi iyon sa inyo.",
+rsvpT:"Darating ka ba?",rsvpSub:"Pakisagot bago ang Disyembre 20.",yes:"Oo, darating ako!",maybe:"Baka",
+room:"Numero ng iyong room",roomPh:"Hal. 302",count:"Ilang tao kayo?",name:"Pangalan o palayaw",
+dish:"Ano ang maaari mong dalhin?",dishPh:"Hal. lumpia, panghimagas, inumin… (puwedeng magpasya mamaya)",
+diet:"May hindi ka ba puwedeng kainin?",dietPh:"Hal. bawal ang baboy, vegetarian, allergy",msg:"Tanong o mensahe",optional:"opsyonal",
+send:"Ipadala 🎄",sending:"Ipinapadala…",thanksT:"Salamat! Kita-kits sa ika-25!",thanksD:"Bago ang hapunan, maglalagay ako ng papel na may detalye sa inyong mailbox.",
+line:"May tanong? I-message ako sa LINE",err:"Paumanhin, hindi naipadala. Pakisubukan muli.",roomErr:"Pakilagay ang numero ng iyong room."}
+};
+
+const $ = s => document.querySelector(s);
+let lang = "en";
+
+function detect(){
+  try{ const s = localStorage.getItem("lang"); if (T[s]) return s; }catch(e){}
+  for (const l of (navigator.languages || [navigator.language || "en"])){
+    const p = l.toLowerCase().split("-")[0];
+    if (p === "fil") return "tl";
+    if (T[p]) return p;
+  }
+  return "en";
+}
+function setLang(l){
+  lang = l; const t = T[l];
+  document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+  document.title = t.title + " 🎄";
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t[e.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t[e.dataset.i18nPh]);
+  $("#time").textContent = t.from.replace("{time}", CONFIG.time);
+  $("#host").textContent = t.host.replace("{name}", CONFIG.hostName).replace("{name2}", CONFIG.hostName2).replace("{room}", CONFIG.hostRoom);
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try{ localStorage.setItem("lang", l); }catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(detect());
+
+if (CONFIG.lineUrl){ $("#line").href = CONFIG.lineUrl; $("#line").hidden = false; }
+
+// people stepper
+const count = $("#count"), out = $("#countOut");
+const bump = d => { const v = Math.min(8, Math.max(1, +count.value + d)); count.value = v; out.textContent = v; };
+$("#minus").onclick = () => bump(-1); $("#plus").onclick = () => bump(1);
+
+// snow
+const snow = $("#snow");
+for (let i = 0; i < 16; i++){
+  const b = document.createElement("b");
+  b.textContent = i % 3 ? "❄" : "•";
+  b.style.left = Math.random()*100 + "%";
+  b.style.fontSize = 10 + Math.random()*14 + "px";
+  b.style.animationDuration = 8 + Math.random()*10 + "s";
+  b.style.animationDelay = -Math.random()*18 + "s";
+  snow.appendChild(b);
+}
+
+// submit
+const form = $("#form"), err = $("#err"), send = $("#send");
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  err.hidden = true;
+  if (form.website.value) return;                       // bot trap
+  if (!form.room.value.trim()){ err.textContent = T[lang].roomErr; err.hidden = false; form.room.focus(); return; }
+  const data = new URLSearchParams(new FormData(form));
+  data.delete("website"); data.set("lang", lang);
+  send.disabled = true; send.textContent = T[lang].sending;
+  try{
+    if (CONFIG.endpoint) await fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", body:data});
+    else { console.log("DEMO MODE — not saved:", Object.fromEntries(data)); await new Promise(r => setTimeout(r, 500)); }
+    form.hidden = true; $("#thanks").hidden = false; $("#thanksT").focus();
+    $("#rsvp").scrollIntoView({behavior:"smooth"});
+  }catch(e){
+    err.textContent = T[lang].err; err.hidden = false;
+    send.disabled = false; send.textContent = T[lang].send;
+  }
+});
+</script>
+</body>
+</html>
